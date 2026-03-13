@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الهيكل التنظيمي - المؤسسة العامة للغذاء والدواء</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  .container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown 0.7s ease-out;
+  }
+  .header .badge {
+    display: inline-block;
+    background: #f0f7ff;
+    border: 1px solid #c7ddf5;
+    border-radius: 30px;
+    padding: 5px 18px;
+    font-size: 12px;
+    color: #3b7dd8;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    color: #1a3a5c;
+    line-height: 1.6;
+  }
+  .header p { font-size: 13px; color: #8896a6; margin-top: 6px; }
+
+  .hierarchy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Arrow */
+  .arrow-down {
+    display: flex; flex-direction: column; align-items: center; padding: 6px 0;
+  }
+  .arrow-down .line { width: 2px; height: 22px; background: linear-gradient(to bottom, #b8cfe0, #dce8f2); }
+  .arrow-down .tip { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid #b8cfe0; }
+
+  /* ══════════ CARD BASE ══════════ */
+  .org-card {
+    border-radius: 14px;
+    padding: 22px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  .org-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.08); }
+
+  .card-icon { font-size: 22px; margin-bottom: 4px; }
+
+  .card-title {
+    font-size: clamp(15px, 2.2vw, 19px);
+    font-weight: 800;
+    line-height: 1.6;
+  }
+  .card-subtitle {
+    font-size: 11.5px;
+    margin-top: 3px;
+    line-height: 1.6;
+  }
+  .card-ref {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  /* Function box */
+  .func-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.8;
+  }
+  .func-box strong { font-weight: 700; }
+
+  /* Members */
+  .members-list {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .members-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+  .member-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4.5px 0;
+    font-size: 11.5px;
+    line-height: 1.7;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+  }
+  .member-row:last-child { border-bottom: none; }
+  .member-row .dot {
+    flex-shrink: 0;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    margin-top: 6px;
+  }
+  .member-row .role-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    margin-right: auto;
+  }
+
+  /* ══════════ LEVEL 1 - Board ══════════ */
+  .level-1 { animation: fadeDown 0.6s ease-out 0.15s both; text-align: center; }
+  .level-1 .org-card {
+    background: #1a3a5c;
+    border: none;
+    box-shadow: 0 4px 20px rgba(26,58,92,0.18);
+    color: #fff;
+  }
+  .level-1 .card-subtitle { color: #8bbde0; }
+  .level-1 .func-box { background: rgba(255,255,255,0.08); color: #c0daf0; }
+  .level-1 .members-list { border-top-color: rgba(255,255,255,0.1); }
+  .level-1 .members-label { color: #8bbde0; }
+  .level-1 .member-row { color: #b8d6ee; border-bottom-color: rgba(255,255,255,0.05); }
+  .level-1 .member-row .dot { background: #4da3d4; }
+  .level-1 .role-tag { background: rgba(77,163,212,0.2); color: #8bbde0; }
+
+  /* ══════════ LEVEL 2 - Supreme ══════════ */
+  .level-2 { animation: fadeDown 0.6s ease-out 0.3s both; text-align: center; max-width: 750px; width: 100%; }
+  .level-2 .org-card {
+    background: #f0fdf8;
+    border: 2px solid #10b981;
+    box-shadow: 0 3px 16px rgba(16,185,129,0.1);
+  }
+  .level-2 .card-title { color: #065f46; }
+  .level-2 .card-subtitle { color: #34866a; }
+  .level-2 .card-ref { background: #d1fae5; color: #047857; }
+  .level-2 .func-box { background: #e6faf2; color: #155e48; border: 1px solid #a7f3d0; }
+  .level-2 .members-list { border-top-color: #c6f6d5; text-align: right; }
+  .level-2 .members-label { color: #34866a; }
+  .level-2 .member-row { color: #1e6650; border-bottom-color: #e6f9f0; }
+  .level-2 .member-row .dot { background: #10b981; }
+  .level-2 .role-tag { background: #d1fae5; color: #047857; }
+
+  /* ══════════ LEGEND ══════════ */
+  .legend {
+    display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+    margin: 4px 0 12px; animation: fadeDown 0.6s ease-out 0.45s both;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #64748b; font-weight: 600; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .legend-dot.purple { background: #7c3aed; }
+  .legend-dot.amber { background: #d97706; }
+  .legend-dot.blue { background: #2563eb; }
+
+  /* ══════════ LEVEL 3 GRID ══════════ */
+  .level-3-wrapper { width: 100%; animation: fadeDown 0.6s ease-out 0.5s both; }
+  .level-3-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .level-3-grid { grid-template-columns: 1fr; } }
+  .full-width { grid-column: 1 / -1; }
+  .full-width .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px 28px;
+  }
+
+  /* ── Technical - Purple ── */
+  .card-technical {
+    background: #faf8ff;
+    border: 1.5px solid #c4b5fd;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.06);
+  }
+  .card-technical:hover { box-shadow: 0 6px 24px rgba(124,58,237,0.12); }
+  .card-technical .card-title { color: #5b21b6; }
+  .card-technical .card-subtitle { color: #7c5fc7; }
+  .card-technical .card-ref { background: #ede9fe; color: #6d28d9; }
+  .card-technical .func-box { background: #f3f0ff; color: #4c1d95; border: 1px solid #ddd6fe; }
+  .card-technical .members-list { border-top-color: #e9e2fc; }
+  .card-technical .members-label { color: #7c5fc7; }
+  .card-technical .member-row { color: #3b1f70; border-bottom-color: #f3f0ff; }
+  .card-technical .member-row .dot { background: #7c3aed; }
+  .card-technical .role-tag { background: #ede9fe; color: #6d28d9; }
+
+  /* ── Executive - Amber ── */
+  .card-executive {
+    background: #fffdf5;
+    border: 1.5px solid #fcd34d;
+    box-shadow: 0 2px 12px rgba(217,119,6,0.06);
+  }
+  .card-executive:hover { box-shadow: 0 6px 24px rgba(217,119,6,0.12); }
+  .card-executive .card-title { color: #92400e; }
+  .card-executive .card-subtitle { color: #a16207; }
+  .card-executive .card-ref { background: #fef3c7; color: #b45309; }
+  .card-executive .func-box { background: #fefce8; color: #78350f; border: 1px solid #fde68a; }
+  .card-executive .members-list { border-top-color: #fde68a; }
+  .card-executive .members-label { color: #a16207; }
+  .card-executive .member-row { color: #78350f; border-bottom-color: #fefce8; }
+  .card-executive .member-row .dot { background: #d97706; }
+  .card-executive .role-tag { background: #fef3c7; color: #b45309; }
+
+  /* ── Sub - Blue ── */
+  .card-sub {
+    background: #f8fbff;
+    border: 1.5px solid #93c5fd;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.06);
+  }
+  .card-sub:hover { box-shadow: 0 6px 24px rgba(37,99,235,0.1); }
+  .card-sub .card-title { color: #1e40af; }
+  .card-sub .card-subtitle { color: #3b6dc4; }
+  .card-sub .card-ref { background: #dbeafe; color: #1d4ed8; }
+  .card-sub .func-box { background: #eff6ff; color: #1e3a5f; border: 1px solid #bfdbfe; }
+  .card-sub .members-list { border-top-color: #dbeafe; }
+  .card-sub .members-label { color: #3b6dc4; }
+  .card-sub .member-row { color: #1e3a5f; border-bottom-color: #f0f7ff; }
+  .card-sub .member-row .dot { background: #2563eb; }
+  .card-sub .role-tag { background: #dbeafe; color: #1d4ed8; }
+
+  /* ══════════ OVERVIEW PYRAMID ══════════ */
+  .overview-section {
+    margin-bottom: 50px;
+    animation: fadeDown 0.6s ease-out 0.1s both;
+  }
+  .overview-pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Pyramid boxes */
+  .pyr-box {
+    text-align: center;
+    border-radius: 12px;
+    padding: 14px 30px;
+    font-weight: 700;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  .pyr-box:hover { transform: scale(1.02); }
+  .pyr-box .pyr-name { font-size: 15px; line-height: 1.5; }
+  .pyr-box .pyr-ref { font-size: 9.5px; opacity: 0.7; margin-top: 2px; }
+
+  .pyr-level1 .pyr-box {
+    background: #1a3a5c; color: #fff;
+    box-shadow: 0 3px 14px rgba(26,58,92,0.18);
+    min-width: 320px;
+  }
+  .pyr-level2 .pyr-box {
+    background: #f0fdf8; color: #065f46;
+    border: 2px solid #10b981;
+    box-shadow: 0 2px 12px rgba(16,185,129,0.1);
+    min-width: 400px;
+  }
+
+  /* Branch connectors */
+  .pyr-branch {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: 20px;
+  }
+  .pyr-branch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%; transform: translateX(-50%);
+    width: 2px; height: 20px;
+    background: #cbd5e1;
+  }
+  .pyr-branch-line {
+    position: absolute;
+    top: 20px;
+    height: 2px;
+    background: #cbd5e1;
+  }
+  .pyr-branch-3 .pyr-branch-line { width: 66%; left: 17%; }
+
+  .pyr-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: 100%;
+    position: relative;
+  }
+  @media (max-width: 768px) { .pyr-columns { grid-template-columns: 1fr; } }
+
+  .pyr-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    padding-top: 20px;
+  }
+  .pyr-column::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 20px;
+    background: #cbd5e1;
+  }
+
+  .pyr-group-header {
+    width: 100%;
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .pyr-group-header.purple { background: #faf8ff; color: #5b21b6; border: 1.5px solid #c4b5fd; }
+  .pyr-group-header.amber { background: #fffdf5; color: #92400e; border: 1.5px solid #fcd34d; }
+  .pyr-group-header.blue { background: #f8fbff; color: #1e40af; border: 1.5px solid #93c5fd; }
+
+  .pyr-item {
+    width: 100%;
+    text-align: center;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .pyr-item.purple { background: #f5f3ff; color: #4c1d95; border: 1px solid #e9e2fc; }
+  .pyr-item.amber { background: #fefce8; color: #78350f; border: 1px solid #fde68a; }
+  .pyr-item.blue { background: #eff6ff; color: #1e3a5f; border: 1px solid #bfdbfe; }
+
+  .pyr-item .pyr-item-ref {
+    font-size: 9px;
+    opacity: 0.6;
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* Divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 50px 0 40px;
+    animation: fadeDown 0.6s ease-out 0.15s both;
+  }
+  .section-divider .div-line {
+    flex: 1; height: 1px; background: #e2e8f0;
+  }
+  .section-divider .div-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #475569;
+    white-space: nowrap;
+    padding: 6px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+  }
+
+  /* Footer */
+  .footer-note {
+    text-align: center; margin-top: 40px; font-size: 11px; color: #94a3b8; line-height: 1.8;
+  }
+  .footer-note span {
+    background: #f8fafc; padding: 3px 12px; border-radius: 6px; border: 1px solid #e2e8f0;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="badge">قانون الدواء والصيدلة رقم 12 لسنة 2013</div>
+    <h1>الهيكل التنظيمي للمؤسسة العامة للغذاء والدواء</h1>
+    <p>المملكة الأردنية الهاشمية — تأسست 2003</p>
+  </div>
+
+  <div class="hierarchy">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--        OVERVIEW PYRAMID (Names Only)        -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="overview-section">
+      <div class="overview-pyramid">
+
+        <!-- Level 1 -->
+        <div class="pyr-level1">
+          <div class="pyr-box">
+            <div class="pyr-name">🏛️ مجلس إدارة المؤسسة</div>
+          </div>
+        </div>
+
+        <div class="arrow-down"><div class="line"></div><div class="tip"></div></div>
+
+        <!-- Level 2 -->
+        <div class="pyr-level2">
+          <div class="pyr-box">
+            <div class="pyr-name">⚖️ اللجنة العليا للدواء والصيدلة</div>
+            <div class="pyr-ref">المادة 4 - 5</div>
+          </div>
+        </div>
+
+        <!-- Branch -->
+        <div class="pyr-branch pyr-branch-3">
+          <div class="pyr-branch-line"></div>
+        </div>
+
+        <!-- 3 Columns -->
+        <div class="pyr-columns">
+
+          <!-- الفنية -->
+          <div class="pyr-column">
+            <div class="pyr-group-header purple">🔬 اللجان الفنية المتخصصة</div>
+            <div class="pyr-item purple">
+              لجنة تسجيل الأدوية الجديدة
+              <span class="pyr-item-ref">مادة 9</span>
+            </div>
+            <div class="pyr-item purple">
+              لجنة تسجيل الأدوية ذات البديل
+              <span class="pyr-item-ref">مادة 10</span>
+            </div>
+            <div class="pyr-item purple">
+              لجنة تسعير الأدوية
+              <span class="pyr-item-ref">مادة 11-12</span>
+            </div>
+            <div class="pyr-item purple">
+              لجنة الاعتراضات
+              <span class="pyr-item-ref">مادة 13</span>
+            </div>
+          </div>
+
+          <!-- التنفيذية -->
+          <div class="pyr-column">
+            <div class="pyr-group-header amber">⚙️ اللجان التنفيذية</div>
+            <div class="pyr-item amber">لجنة الأمصال والمطاعيم</div>
+            <div class="pyr-item amber">لجنة حليب الرضع والأغذية التكميلية</div>
+            <div class="pyr-item amber">لجنة الفيتامينات والمعادن</div>
+            <div class="pyr-item amber">لجنة النباتات الطبية</div>
+            <div class="pyr-item amber">لجنة الأجهزة والمستلزمات الطبية</div>
+            <div class="pyr-item amber">لجنة اعتماد مواقع التصنيع</div>
+            <div class="pyr-item amber">لجنة مستحضرات التجميل</div>
+            <div class="pyr-item amber" style="opacity:0.6;font-size:9.5px;">مادة 14-15 · 7 لجان بقرار من المدير العام</div>
+          </div>
+
+          <!-- الفرعية -->
+          <div class="pyr-column">
+            <div class="pyr-group-header blue">📋 اللجان الفرعية</div>
+            <div class="pyr-item blue">أنواع الوصفات الطبية وصرفها</div>
+            <div class="pyr-item blue">الدليل العلاجي الوطني</div>
+            <div class="pyr-item blue">تحضير الأدوية في الصيدليات</div>
+            <div class="pyr-item blue">أي أمور ترى اللجنة العليا ضرورة دراستها</div>
+            <div class="pyr-item blue" style="opacity:0.6;font-size:9.5px;">مادة 7-8 · ترفع توصياتها للجنة العليا</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════ DIVIDER ═══════════════════ -->
+    <div class="section-divider">
+      <div class="div-line"></div>
+      <div class="div-label">👇 التفاصيل الكاملة: تشكيلة ووظيفة كل لجنة</div>
+      <div class="div-line"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--        DETAILED SECTION (as before)         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="level-1">
+      <div class="org-card">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">مجلس إدارة المؤسسة</div>
+        <div class="card-subtitle">أعلى سلطة إدارية — مرتبطة مباشرة برئيس مجلس الوزراء</div>
+
+        <div class="func-box">
+          <strong>الوظيفة:</strong> رسم السياسة العامة للمؤسسة والإشراف الكامل على شؤون الغذاء والدواء في المملكة، وضمان سلامة وجودة الغذاء والدواء وصلاحيتهما للاستهلاك البشري وفقاً للمعايير العالمية.
+        </div>
+
+        <div class="members-list" style="text-align:right;">
+          <div class="members-label">تشكيلة المجلس</div>
+          <div class="member-row"><span class="dot"></span>المدير العام<span class="role-tag">نائباً للرئيس</span></div>
+          <div class="member-row"><span class="dot"></span>أمين عام وزارة الصحة</div>
+          <div class="member-row"><span class="dot"></span>أمين عام وزارة الزراعة</div>
+          <div class="member-row"><span class="dot"></span>مدير عام مؤسسة المواصفات والمقاييس</div>
+          <div class="member-row"><span class="dot"></span>مدير مديرية الغذاء في المؤسسة</div>
+          <div class="member-row"><span class="dot"></span>مدير مديرية الدواء في المؤسسة</div>
+          <div class="member-row"><span class="dot"></span>4 من ذوي الخبرة والاختصاص في مجالي الغذاء والدواء<span class="role-tag">سنتين قابلة للتجديد مرة</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down"><div class="line"></div><div class="tip"></div></div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- LEVEL 2: اللجنة العليا             -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="level-2">
+      <div class="org-card">
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">اللجنة العليا للدواء والصيدلة</div>
+        <div class="card-subtitle">اللجنة الأم — تشرف على جميع الشؤون الدوائية</div>
+        <div class="card-ref">المادة 4 - 5</div>
+
+        <div class="func-box">
+          <strong>الوظيفة:</strong>
+          تحقيق الأمن الدوائي وترشيد استهلاك الدواء · تسجيل الأدوية أو الاعتراض على تسجيلها وتجديد أو إلغاء تسجيلها · تسعير الأدوية وتجديد تسعيرها · رصد التأثيرات الجانبية · الرقابة النوعية على الأدوية · اعتماد مواقع التصنيع · تنظيم طرق صرف وخزن ونقل الدواء · السماح بتداول أدوية غير مسجلة لمرضى محددين بالاسم.
+        </div>
+
+        <div class="members-list">
+          <div class="members-label">تشكيلة اللجنة (11 عضو)</div>
+          <div class="member-row"><span class="dot"></span>مدير مديرية الدواء<span class="role-tag">رئيس</span></div>
+          <div class="member-row"><span class="dot"></span>الأمين العام<span class="role-tag">نائب الرئيس</span></div>
+          <div class="member-row"><span class="dot"></span>نقيب الصيادلة</div>
+          <div class="member-row"><span class="dot"></span>نقيب الأطباء</div>
+          <div class="member-row"><span class="dot"></span>مدير الصيدلة في الخدمات الطبية الملكية</div>
+          <div class="member-row"><span class="dot"></span>مسؤول مختبر الرقابة الدوائية بالمؤسسة</div>
+          <div class="member-row"><span class="dot"></span>مدير مديرية الأجهزة والمستلزمات الطبية في المؤسسة</div>
+          <div class="member-row"><span class="dot"></span>عميد كلية صيدلة + عميد كلية طب من الجامعات الرسمية<span class="role-tag">بالتناوب لسنتين</span></div>
+          <div class="member-row"><span class="dot"></span>ممثل الصناعات الدوائية المحلية — يسميه اتحاد منتجي الأدوية JAPM</div>
+          <div class="member-row"><span class="dot"></span>مالك مستودع أدوية ومسؤول عنه — يسميه مجلس النقابة JPA</div>
+          <div class="member-row"><span class="dot"></span>صيدلي مالك صيدلية عامة ومسؤول عنها — يسميه مجلس النقابة JPA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down"><div class="line"></div><div class="tip"></div></div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot purple"></div>اللجان الفنية المتخصصة</div>
+      <div class="legend-item"><div class="legend-dot amber"></div>اللجان التنفيذية</div>
+      <div class="legend-item"><div class="legend-dot blue"></div>اللجان الفرعية</div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- LEVEL 3                            -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="level-3-wrapper">
+      <div class="level-3-grid">
+
+        <!-- ── لجنة تسجيل الأدوية الجديدة ── -->
+        <div class="org-card card-technical">
+          <div class="card-icon">🔬</div>
+          <div class="card-title">لجنة تسجيل الأدوية الجديدة</div>
+          <div class="card-subtitle">أدوية لم يسبق تسجيلها بنفس تركيبة المواد الفعالة</div>
+          <div class="card-ref">مادة 9 · نصاب 6 أعضاء · تجتمع مرتين/شهر</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            إجازة تسجيل الأدوية الجديدة وتحديد طريقة صرفها · تجديد أو إلغاء تسجيلها · دراسة المستجدات العلمية والتأثيرات الجانبية واتخاذ القرارات المناسبة · تقييم الدراسات السريرية للأدوية الجديدة قبل التسجيل.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">التشكيلة (9 أعضاء)</div>
+            <div class="member-row"><span class="dot"></span>المدير العام<span class="role-tag">رئيس</span></div>
+            <div class="member-row"><span class="dot"></span>المدير<span class="role-tag">نائب الرئيس</span></div>
+            <div class="member-row"><span class="dot"></span>رئيس قسم تسجيل الأدوية</div>
+            <div class="member-row"><span class="dot"></span>رئيس قسم الاستيراد والتصدير</div>
+            <div class="member-row"><span class="dot"></span>طبيبان بشريان (أحدهما باطني) — يسميهما نقيب الأطباء</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بحركية الدواء (Pharmacokinetics)</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بعلم الأدوية (Pharmacology)</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بالصيدلانيات (Pharmaceutics)</div>
+          </div>
+        </div>
+
+        <!-- ── لجنة تسجيل الأدوية ذات البديل ── -->
+        <div class="org-card card-technical">
+          <div class="card-icon">💊</div>
+          <div class="card-title">لجنة تسجيل الأدوية التي لها بديل</div>
+          <div class="card-subtitle">الأدوية الـ Generic — التي لها مثيل مسجل بالمملكة</div>
+          <div class="card-ref">مادة 10 · نصاب 5 أعضاء · تجتمع مرتين/شهر</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            إجازة تسجيل الأدوية التي لها مثيل وتحديد طريقة صرفها · تجديد أو إلغاء تسجيلها · دراسة المستجدات العلمية والتأثيرات الجانبية واتخاذ القرارات المناسبة · تقييم الأدوية المشابهة والمنتجة محلياً أو دولياً.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">التشكيلة (7 أعضاء)</div>
+            <div class="member-row"><span class="dot"></span>المدير العام<span class="role-tag">رئيس</span></div>
+            <div class="member-row"><span class="dot"></span>مدير التزويد<span class="role-tag">نائب الرئيس</span></div>
+            <div class="member-row"><span class="dot"></span>مسؤول مختبر الرقابة الدوائية</div>
+            <div class="member-row"><span class="dot"></span>رئيس قسم تسجيل الأدوية</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بحركية الدواء (Pharmacokinetics)</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بعلم الأدوية (Pharmacology)</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص بالصيدلانيات (Pharmaceutics)</div>
+          </div>
+        </div>
+
+        <!-- ── لجنة تسعير الأدوية ── -->
+        <div class="org-card card-technical">
+          <div class="card-icon">💰</div>
+          <div class="card-title">لجنة تسعير الأدوية</div>
+          <div class="card-subtitle">تحديد أسعار الأدوية الجديدة وذات البديل</div>
+          <div class="card-ref">مادة 11-12 · نصاب 5 أعضاء · تجتمع كل شهرين · القرارات بأكثرية 4 أصوات</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            تسعير الأدوية الجديدة والأدوية التي لها مثيل والمواد التي تقرر اللجنة العليا وجوب تسعيرها · تجديد تسعير أي منها · ترفع اللجنة قرارها للمدير العام للمصادقة · يحق لمقدم الطلب الاعتراض خلال 30 يوماً.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">التشكيلة (7 أعضاء)</div>
+            <div class="member-row"><span class="dot"></span>المدير<span class="role-tag">رئيس</span></div>
+            <div class="member-row"><span class="dot"></span>مدير المشتريات بالوزارة<span class="role-tag">نائب الرئيس</span></div>
+            <div class="member-row"><span class="dot"></span>رئيس قسم تسعير الأدوية</div>
+            <div class="member-row"><span class="dot"></span>طبيب اختصاص باطني — يسميه الوزير</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص في علم الأدوية والصيدلة السريرية — يسميه المدير العام</div>
+            <div class="member-row"><span class="dot"></span>صيدلانيان متخصصان في الاقتصاد الدوائي — يسميهما المدير العام<span class="role-tag">سنتين قابلة للتجديد</span></div>
+          </div>
+        </div>
+
+        <!-- ── لجنة الاعتراضات ── -->
+        <div class="org-card card-technical">
+          <div class="card-icon">⚠️</div>
+          <div class="card-title">لجنة الاعتراضات</div>
+          <div class="card-subtitle">يشكّلها المدير العام — تبت بالاعتراض خلال 30 يوماً</div>
+          <div class="card-ref">مادة 13 · نصاب 5 أعضاء</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            النظر في الاعتراضات المقدمة على قرارات التسجيل أو التسعير · يحيل الوزير الاعتراض إليها لدراسته وتقديم تنسيبها بشأنه خلال 30 يوماً من تاريخ الإحالة · تتخذ قراراتها بخصوص الاعتراض بشكل معلل.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">التشكيلة (6 أعضاء)</div>
+            <div class="member-row"><span class="dot"></span>المدير<span class="role-tag">رئيس</span></div>
+            <div class="member-row"><span class="dot"></span>طبيب أخصائي باطني</div>
+            <div class="member-row"><span class="dot"></span>متخصص في علم الأدوية أو الصيدلة السريرية</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص في علم الصيدلانيات</div>
+            <div class="member-row"><span class="dot"></span>صيدلي متخصص في الاقتصاد الصيدلائي</div>
+            <div class="member-row"><span class="dot"></span>المستشار القانوني في المؤسسة</div>
+          </div>
+        </div>
+
+        <!-- ── اللجان التنفيذية ── -->
+        <div class="org-card card-executive full-width">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">اللجان التنفيذية — 7 لجان</div>
+          <div class="card-subtitle">تُشكَّل بقرار من المدير العام لتنفيذ أحكام القانون</div>
+          <div class="card-ref">مادة 14-15</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            تنفيذ أحكام قانون الدواء والصيدلة فيما يخص المواد المنصوص عليها في المادة 3 (حليب الرضع، النباتات الطبية، المعقمات، الأجهزة الطبية، الفيتامينات، مستحضرات التجميل). يحدد المدير العام رؤساء اللجان ومهامها ومدة العضوية والنصاب القانوني.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">اللجان السبع</div>
+            <div class="members-grid">
+              <div class="member-row"><span class="dot"></span>لجنة الأمصال والمطاعيم</div>
+              <div class="member-row"><span class="dot"></span>لجنة تركيبة حليب الرضع والتركيبة الخاصة والأغذية التكميلية لهم</div>
+              <div class="member-row"><span class="dot"></span>لجنة المستحضرات الصيدلانية التي تحتوي على الفيتامينات والمعادن</div>
+              <div class="member-row"><span class="dot"></span>لجنة النباتات الطبية والنماذج الطبيعية</div>
+              <div class="member-row"><span class="dot"></span>لجنة الأجهزة والمستلزمات الطبية بما فيها المعقمات والمطهرات</div>
+              <div class="member-row"><span class="dot"></span>لجنة اعتماد مواقع التصنيع</div>
+              <div class="member-row"><span class="dot"></span>لجنة مستحضرات التجميل</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── اللجان الفرعية ── -->
+        <div class="org-card card-sub full-width">
+          <div class="card-icon">📋</div>
+          <div class="card-title">اللجان الفرعية</div>
+          <div class="card-subtitle">تشكّلها اللجنة العليا لدراسة أمور محددة ورفع التوصيات إليها</div>
+          <div class="card-ref">مادة 7-8</div>
+
+          <div class="func-box">
+            <strong>الوظيفة:</strong>
+            دراسة الأمور التي تحيلها اللجنة العليا ورفع التوصيات اللازمة بشأنها. يصدر الوزير بناءً على تنسيب اللجنة العليا التعليمات المتعلقة بإجراءات عمل اللجان بما في ذلك مدة العضوية والنصاب القانوني واتخاذ القرارات وتنظيم الاجتماعات.
+          </div>
+
+          <div class="members-list">
+            <div class="members-label">المواضيع التي تدرسها</div>
+            <div class="members-grid">
+              <div class="member-row"><span class="dot"></span>أنواع الوصفات الطبية وعناصرها وطريقة صرفها وتسجيلها وكيفية الاحتفاظ بها ومدته</div>
+              <div class="member-row"><span class="dot"></span>إصدار الدليل العلاجي الوطني وقوائم الأدوية المصنفة وفقاً لطريقة وصفها وصرفها</div>
+              <div class="member-row"><span class="dot"></span>تحضير الأدوية وتركيبها وتجهيزها في الصيدليات العامة</div>
+              <div class="member-row"><span class="dot"></span>أي أمور أخرى ترى اللجنة العليا ضرورة دراستها</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <span>المصدر: قانون الدواء والصيدلة رقم 12 لسنة 2013 — المؤسسة العامة للغذاء والدواء الأردنية</span>
+  </div>
+
+</div>
+
+</body>
+</html>
